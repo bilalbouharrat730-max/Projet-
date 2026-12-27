@@ -86,36 +86,7 @@ button:hover {
 }
 
     </style>
-    <script>
-        var input1 = document.getElementById("nombre1")
-var input2 = document.getElementById("nombre2")
-var btn_calculer = document.getElementById("calculer")
-btn_calculer.addEventListener("click" , function(){
-var operation_choisie = document.getElementById("operation").value 
-  let NB_inpt1 = Number (document.getElementById("nombre1").value)
-  let NB_inpt2 = Number (document.getElementById("nombre2").value)
-  var res1 =  NB_inpt1 + NB_inpt2 ;
-  var res2 = NB_inpt1 - NB_inpt2 ;
-  var res3 = NB_inpt1 * NB_inpt2 ;
-  var res4 = NB_inpt1 / NB_inpt2 ;
   
-    if(operation_choisie == "addition"){
-       document.getElementById("resultat").textContent = res1 ;
-    }
-    else if (operation_choisie == "soustraction"){
-      document.getElementById("resultat").textContent = res2
-    }
-    else if(operation_choisie == "multiplication") {
-         document.getElementById("resultat").textContent = res3
-    }
-    else {
-        document.getElementById("resultat").textContent = res4
-    }
-
-
-    
-})
-    </script>
 </head>
 <body>
 
@@ -163,7 +134,36 @@ var operation_choisie = document.getElementById("operation").value
 
     </div>
 
-   <script src="projet1.js"></script>
+     <script>
+        var input1 = document.getElementById("nombre1")
+var input2 = document.getElementById("nombre2")
+var btn_calculer = document.getElementById("calculer")
+btn_calculer.addEventListener("click" , function(){
+var operation_choisie = document.getElementById("operation").value 
+  let NB_inpt1 = Number (document.getElementById("nombre1").value)
+  let NB_inpt2 = Number (document.getElementById("nombre2").value)
+  var res1 =  NB_inpt1 + NB_inpt2 ;
+  var res2 = NB_inpt1 - NB_inpt2 ;
+  var res3 = NB_inpt1 * NB_inpt2 ;
+  var res4 = NB_inpt1 / NB_inpt2 ;
+  
+    if(operation_choisie == "addition"){
+       document.getElementById("resultat").textContent = res1 ;
+    }
+    else if (operation_choisie == "soustraction"){
+      document.getElementById("resultat").textContent = res2
+    }
+    else if(operation_choisie == "multiplication") {
+         document.getElementById("resultat").textContent = res3
+    }
+    else {
+        document.getElementById("resultat").textContent = res4
+    }
+
+
+    
+})
+    </script>
 </body>
 </html>
 
