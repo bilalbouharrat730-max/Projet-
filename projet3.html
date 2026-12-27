@@ -96,44 +96,7 @@ th {
 }
 
     </style>
-    <script>
-        var inptNom = document.getElementById("nom")
-var inptNote = document.getElementById("note")
-var Btn = document.getElementById("ajouter")
-Btn.addEventListener("click" , function(){
-    var inptNomVALUE = inptNom.value 
-    var inptNoteVALUE= Number(inptNote.value )
-    if(!(inptNoteVALUE == "" && inptNomVALUE == "")){
-   var  cr_TR = document.createElement("tr")
-   var  cr_TD1 = document.createElement("td")
-   var  cr_TD2 = document.createElement("td")
-   var  cr_TD3 = document.createElement("td")
-   cr_TR.appendChild(cr_TD1)
-   cr_TD1.textContent=inptNomVALUE
-   inptNom.value =""
-   cr_TR.appendChild(cr_TD2)
-   cr_TD2.textContent=inptNoteVALUE
-   inptNote.value = ""
-   var tbody =document.getElementById("liste")
-   tbody.appendChild(cr_TR)
-
-   if(inptNoteVALUE >= 10){
-    cr_TD3.textContent = "Admis"
-
-   }
-   else{
-    cr_TD3.textContent = "Non Admis"
-   }
-
-cr_TR.appendChild(cr_TD3)
-
-}
-
     
-})
-
-
-    </script>
 </head>
 <body>
     
@@ -180,7 +143,44 @@ cr_TR.appendChild(cr_TD3)
         </div>
     </div>
 
-    <script src="projet3.js"></script>
+ <script>
+        var inptNom = document.getElementById("nom")
+var inptNote = document.getElementById("note")
+var Btn = document.getElementById("ajouter")
+Btn.addEventListener("click" , function(){
+    var inptNomVALUE = inptNom.value 
+    var inptNoteVALUE= Number(inptNote.value )
+    if(!(inptNoteVALUE == "" && inptNomVALUE == "")){
+   var  cr_TR = document.createElement("tr")
+   var  cr_TD1 = document.createElement("td")
+   var  cr_TD2 = document.createElement("td")
+   var  cr_TD3 = document.createElement("td")
+   cr_TR.appendChild(cr_TD1)
+   cr_TD1.textContent=inptNomVALUE
+   inptNom.value =""
+   cr_TR.appendChild(cr_TD2)
+   cr_TD2.textContent=inptNoteVALUE
+   inptNote.value = ""
+   var tbody =document.getElementById("liste")
+   tbody.appendChild(cr_TR)
+
+   if(inptNoteVALUE >= 10){
+    cr_TD3.textContent = "Admis"
+
+   }
+   else{
+    cr_TD3.textContent = "Non Admis"
+   }
+
+cr_TR.appendChild(cr_TD3)
+
+}
+
+    
+})
+
+
+    </script>
 </body>
 </html>
 
