@@ -51,7 +51,19 @@ li button {
 
 
     </style>
-    <script>
+  
+</head>
+<body>
+
+    <h1>Ma liste de tâches</h1>
+
+    <input type="text" id="tache" placeholder="Écrire une tâche">
+
+    <button id="ajouter">Ajouter</button>
+
+    <ul id="liste"></ul>
+
+      <script>
         var inpt1 = document.getElementById("tache")
 var btn = document.getElementById("ajouter")
 var ul = document.getElementById("liste")
@@ -93,17 +105,5 @@ btn.addEventListener("click" , function(){
 
 })
     </script>
-</head>
-<body>
-
-    <h1>Ma liste de tâches</h1>
-
-    <input type="text" id="tache" placeholder="Écrire une tâche">
-
-    <button id="ajouter">Ajouter</button>
-
-    <ul id="liste"></ul>
-
-    <script src="projet2.js"></script>
 </body>
 </html>
