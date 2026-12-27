@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+       
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f4f8;
+    padding: 40px;
+}
+
+.container {
+    max-width: 800px;
+    margin: auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #ddd;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.formulaire {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button {
+    padding: 12px 20px;
+    background-color: #2878d0;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #155ca8;
+}
+
+h2 {
+    margin-bottom: 15px;
+    color: #333;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+
+th {
+    background-color: #2878d0;
+    color: white;
+}
+
+.moyenne {
+    margin-top: 25px;
+    padding: 15px;
+    background-color: #f2f4f8;
+    text-align: center;
+    border-radius: 5px;
+}
+
+.moyenne p {
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 10px;
+    color: #2878d0;
+}
+
+    </style>
+    <script>
+        var inptNom = document.getElementById("nom")
+var inptNote = document.getElementById("note")
+var Btn = document.getElementById("ajouter")
+Btn.addEventListener("click" , function(){
+    var inptNomVALUE = inptNom.value 
+    var inptNoteVALUE= Number(inptNote.value )
+    if(!(inptNoteVALUE == "" && inptNomVALUE == "")){
+   var  cr_TR = document.createElement("tr")
+   var  cr_TD1 = document.createElement("td")
+   var  cr_TD2 = document.createElement("td")
+   var  cr_TD3 = document.createElement("td")
+   cr_TR.appendChild(cr_TD1)
+   cr_TD1.textContent=inptNomVALUE
+   inptNom.value =""
+   cr_TR.appendChild(cr_TD2)
+   cr_TD2.textContent=inptNoteVALUE
+   inptNote.value = ""
+   var tbody =document.getElementById("liste")
+   tbody.appendChild(cr_TR)
+
+   if(inptNoteVALUE >= 10){
+    cr_TD3.textContent = "Admis"
+
+   }
+   else{
+    cr_TD3.textContent = "Non Admis"
+   }
+
+cr_TR.appendChild(cr_TD3)
+
+}
+
+    
+})
+
+
+    </script>
+</head>
+<body>
+    
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des notes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Gestion des notes</h1>
+
+        <div class="formulaire">
+            <input type="text" id="nom" placeholder="Nom de l'étudiant">
+
+            <input type="number" id="note" placeholder="Note sur 20">
+
+            <button id="ajouter">Ajouter</button>
+        </div>
+
+        <h2>Liste des étudiants</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>Note</th>
+                    <th>Résultat</th>
+                </tr>
+            </thead>
+
+            <tbody id="liste">
+                
+            </tbody>
+        </table>
+
+        <div class="moyenne">
+            <h3>Moyenne générale :</h3>
+            <p id="moyenne">0</p>
+        </div>
+    </div>
+
+    <script src="projet3.js"></script>
+</body>
+</html>
+
+</body>
+</html>
