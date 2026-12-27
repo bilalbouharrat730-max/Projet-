@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ma To-Do List</title>
+    <style>    
+
+body {
+    font-family: Arial;
+    text-align: center;
+    background-color: #f2f2f2;
+    padding: 40px;
+}
+
+h1 {
+    color: #333;
+}
+
+input {
+    padding: 10px;
+    width: 250px;
+}
+
+button {
+    padding: 10px;
+    cursor: pointer;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    background-color: white;
+    padding: 12px;
+    margin: 10px auto;
+    width: 350px;
+}
+li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+li button {
+    margin-left: 10px;
+}
+
+
+
+    </style>
+    <script>
+        var inpt1 = document.getElementById("tache")
+var btn = document.getElementById("ajouter")
+var ul = document.getElementById("liste")
+btn.addEventListener("click" , function(){
+    var inpt = inpt1.value 
+    if (inpt.trim() !==""){
+    var create = document.createElement('li')
+    ul.appendChild(create)
+    create.textContent = inpt;
+    inpt1.value =""
+    var createBTN = document.createElement("button")
+    createBTN.textContent= "supprimer"
+    createBTN.addEventListener("click" , function(){
+       create.remove()
+    })
+       create.appendChild(createBTN)
+
+       createCHECKBOX = document.createElement("input")
+       createCHECKBOX.type = "checkbox"
+       create.appendChild(createCHECKBOX)
+       createCHECKBOX.addEventListener("change", function(){
+        if(createCHECKBOX.checked){
+            create.style.textDecoration = "line-through";
+        }
+        else{
+            create.style.textDecoration = "none";
+        }
+
+       })
+
+
+
+
+    
+    }
+
+
+
+
+})
+    </script>
+</head>
+<body>
+
+    <h1>Ma liste de tâches</h1>
+
+    <input type="text" id="tache" placeholder="Écrire une tâche">
+
+    <button id="ajouter">Ajouter</button>
+
+    <ul id="liste"></ul>
+
+    <script src="projet2.js"></script>
+</body>
+</html>
