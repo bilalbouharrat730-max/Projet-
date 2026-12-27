@@ -99,57 +99,7 @@ th {
 }
 
     </style>
-    <script>
-        var inpt1= document.getElementById('description')
-var inpt2=  document.getElementById('montant')
-var inpt3= document.getElementById('type')
-var btn= document.getElementById('ajouter')
- var totalRevenus = 0
-var totalDepenses = 0
-btn.addEventListener("click" , function(){
-    var inpt1V=inpt1.value 
-    var inpt2V= Number(inpt2.value) 
-    var inpt3V=inpt3.value 
-    if (inpt1V !== "" && inpt2.value !== "" && inpt3V !== "") {
-    var tbdy=document.getElementById('liste')
-    var  creatTR = document.createElement('tr')
-    tbdy.appendChild(creatTR)
-    var creatTD1 =document.createElement('td')
-    creatTR.appendChild(creatTD1)
-    creatTD1.textContent = inpt1V
-    inpt1.value=""
-    var creatTD2 =document.createElement('td')
-    creatTR.appendChild(creatTD2)
-    creatTD2.textContent = inpt2V
-    inpt2.value=""
-    var creatTD3 =document.createElement('td')
-    creatTR.appendChild(creatTD3)
-    creatTD3.textContent = inpt3V
-    inpt3.value=""
-    
-    var TTl_RV = document.getElementById('revenus')
-    var TTl_DP = document.getElementById('depenses')
-    var SOLDE = document.getElementById('solde')
-   
-
-   
-    if(inpt3V == 'revenu'){
-    totalRevenus = totalRevenus + inpt2V
-    TTl_RV.textContent = totalRevenus
-    }
-    else if (inpt3V == 'depense'){
-        totalDepenses = totalDepenses + inpt2V
-        TTl_DP.textContent = totalDepenses
-    }
-    var sld = totalRevenus - totalDepenses
-    SOLDE.textContent = sld
-
-}
-   
-})
-
-
-    </script>
+  
    
 </head>
 <body>
@@ -204,7 +154,57 @@ btn.addEventListener("click" , function(){
         </table>
 
     </div>
+  <script>
+        var inpt1= document.getElementById('description')
+var inpt2=  document.getElementById('montant')
+var inpt3= document.getElementById('type')
+var btn= document.getElementById('ajouter')
+ var totalRevenus = 0
+var totalDepenses = 0
+btn.addEventListener("click" , function(){
+    var inpt1V=inpt1.value 
+    var inpt2V= Number(inpt2.value) 
+    var inpt3V=inpt3.value 
+    if (inpt1V !== "" && inpt2.value !== "" && inpt3V !== "") {
+    var tbdy=document.getElementById('liste')
+    var  creatTR = document.createElement('tr')
+    tbdy.appendChild(creatTR)
+    var creatTD1 =document.createElement('td')
+    creatTR.appendChild(creatTD1)
+    creatTD1.textContent = inpt1V
+    inpt1.value=""
+    var creatTD2 =document.createElement('td')
+    creatTR.appendChild(creatTD2)
+    creatTD2.textContent = inpt2V
+    inpt2.value=""
+    var creatTD3 =document.createElement('td')
+    creatTR.appendChild(creatTD3)
+    creatTD3.textContent = inpt3V
+    inpt3.value=""
+    
+    var TTl_RV = document.getElementById('revenus')
+    var TTl_DP = document.getElementById('depenses')
+    var SOLDE = document.getElementById('solde')
+   
 
+   
+    if(inpt3V == 'revenu'){
+    totalRevenus = totalRevenus + inpt2V
+    TTl_RV.textContent = totalRevenus
+    }
+    else if (inpt3V == 'depense'){
+        totalDepenses = totalDepenses + inpt2V
+        TTl_DP.textContent = totalDepenses
+    }
+    var sld = totalRevenus - totalDepenses
+    SOLDE.textContent = sld
+
+}
+   
+})
+
+
+    </script>
     <script src="projet4.js"></script>
 </body>
 </html>
