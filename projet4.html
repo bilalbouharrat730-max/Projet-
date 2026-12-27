@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des dépenses</title>
+    <style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f4f8;
+    padding: 40px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.formulaire {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+input, select {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button {
+    padding: 12px 20px;
+    background-color: #2878d0;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #155ca8;
+}
+
+.statistiques {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.card {
+    flex: 1;
+    padding: 20px;
+    background-color: #f2f4f8;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.card p {
+    margin-top: 12px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+h2 {
+    margin-bottom: 15px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+
+th {
+    background-color: #2878d0;
+    color: white;
+}
+
+    </style>
+    <script>
+        var inpt1= document.getElementById('description')
+var inpt2=  document.getElementById('montant')
+var inpt3= document.getElementById('type')
+var btn= document.getElementById('ajouter')
+ var totalRevenus = 0
+var totalDepenses = 0
+btn.addEventListener("click" , function(){
+    var inpt1V=inpt1.value 
+    var inpt2V= Number(inpt2.value) 
+    var inpt3V=inpt3.value 
+    if (inpt1V !== "" && inpt2.value !== "" && inpt3V !== "") {
+    var tbdy=document.getElementById('liste')
+    var  creatTR = document.createElement('tr')
+    tbdy.appendChild(creatTR)
+    var creatTD1 =document.createElement('td')
+    creatTR.appendChild(creatTD1)
+    creatTD1.textContent = inpt1V
+    inpt1.value=""
+    var creatTD2 =document.createElement('td')
+    creatTR.appendChild(creatTD2)
+    creatTD2.textContent = inpt2V
+    inpt2.value=""
+    var creatTD3 =document.createElement('td')
+    creatTR.appendChild(creatTD3)
+    creatTD3.textContent = inpt3V
+    inpt3.value=""
+    
+    var TTl_RV = document.getElementById('revenus')
+    var TTl_DP = document.getElementById('depenses')
+    var SOLDE = document.getElementById('solde')
+   
+
+   
+    if(inpt3V == 'revenu'){
+    totalRevenus = totalRevenus + inpt2V
+    TTl_RV.textContent = totalRevenus
+    }
+    else if (inpt3V == 'depense'){
+        totalDepenses = totalDepenses + inpt2V
+        TTl_DP.textContent = totalDepenses
+    }
+    var sld = totalRevenus - totalDepenses
+    SOLDE.textContent = sld
+
+}
+   
+})
+
+
+    </script>
+   
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Gestion des dépenses</h1>
+
+        <div class="formulaire">
+            <input type="text" id="description" placeholder="Description">
+
+            <input type="number" id="montant" placeholder="Montant">
+
+            <select id="type">
+                <option value="">Choisir le type</option>
+                <option value="revenu">Revenu</option>
+                <option value="depense">Dépense</option>
+            </select>
+
+            <button id="ajouter">Ajouter</button>
+        </div>
+
+        <div class="statistiques">
+            <div class="card">
+                <h3>Total des revenus</h3>
+                <p id="revenus">0 DH</p>
+            </div>
+
+            <div class="card">
+                <h3>Total des dépenses</h3>
+                <p id="depenses">0 DH</p>
+            </div>
+
+            <div class="card">
+                <h3>Solde</h3>
+                <p id="solde">0 DH</p>
+            </div>
+        </div>
+
+        <h2>Historique des opérations</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Description</th>
+                    <th>Montant</th>
+                    <th>Type</th>
+                </tr>
+            </thead>
+
+            <tbody id="liste"></tbody>
+        </table>
+
+    </div>
+
+    <script src="projet4.js"></script>
+</body>
+</html>
